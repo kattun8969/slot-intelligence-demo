@@ -9,7 +9,7 @@ command -v crontab >/dev/null
 test -s "$ROOT/config/github.token" || { echo 'Missing GitHub token'; exit 1; }
 TMP="$(mktemp "$ROOT/deploy/update.XXXXXXXX")"
 trap 'rm -f "$TMP"' EXIT HUP INT TERM
-curl -fsSL --connect-timeout 10 --max-time 40 'https://raw.githubusercontent.com/kattun8969/slot-intelligence-demo/dev/minna-engine/server/minna-engine/deploy.php' -o "$TMP"
+curl -fsSL --connect-timeout 10 --max-time 40 'https://raw.githubusercontent.com/kattun8969/slot-intelligence-demo/8cddbe3ef4dee184d6bad228b6bfa2887091cd4f/server/minna-engine/deploy.php' -o "$TMP"
 "$PHP_BIN" -l "$TMP" >/dev/null
 mv "$TMP" "$ROOT/deploy/deploy.php"
 chmod 600 "$ROOT/deploy/deploy.php"
